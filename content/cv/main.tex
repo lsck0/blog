@@ -27,9 +27,6 @@
 \usepackage{fontawesome5}
 \usepackage{academicons}
 \usepackage{tikz}
-% a band of bismuth crystals under the header, drawn by bisemutium (github.com/lsck0/bisemutium);
-% only lualatex --shell-escape draws it, and nothing else on the page gets one
-\usepackage[motif=bismuth, ornament=none, banner=none, meadow=none, sprig=none, seed=4]{bisemutium}
 \fi
 
 % who this is, here only: the pdf's header and the site's home, links and tags are made from these
@@ -58,8 +55,8 @@
 		fuzzing, model checking, OpenTelemetry, Grafana, LLM, retrieval-augmented generation, game development}
 }
 \ifcvhtml\else
-% pdflatex only: lualatex's opentype fonts carry their unicode already
-\ifpdftex\input{glyphtounicode}\pdfgentounicode=1\fi
+\input{glyphtounicode}
+\pdfgentounicode=1
 \fi
 
 % the layout of a section, an entry and a publication's abstract, which only the site shows
@@ -129,7 +126,6 @@
     \aiOrcid\ \href{https://orcid.org/\cvorcid}{\cvorcid}\quad{\color{muted}|}\quad
     \faEnvelope\ \href{mailto:\cvemail}{\cvemail}\\[0.2em]
     \faKey\ \texttt{\cvfingerprint}}\par}
-\bisemutiumheader[36pt]
 % the logo as a stamp in the corner; the build converts the site's svg to logo.pdf
 \begin{tikzpicture}[remember picture, overlay]
     \node[rotate=-12] at ([xshift=-2.1cm, yshift=-2.1cm]current page.north east) {\includegraphics[width=2.4cm]{logo}};

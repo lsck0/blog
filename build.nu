@@ -11,7 +11,7 @@ const LOGO      = $ASSETS | path join logo-white.svg
 const WORK      = $ROOT | path join build
 const DIST      = $ROOT | path join dist
 
-const TOOLS     = [latexmk lualatex lwarpmk pandoc pdflatex pdftotext rsvg-convert]
+const TOOLS     = [latexmk lwarpmk pandoc pdflatex pdftotext rsvg-convert]
 
 # the landing page's tabs in nav order
 const TABS      = [home about publications projects blog imprint privacy]
@@ -188,7 +188,7 @@ def cv-pdf [name: string] {
     mkdir $work
     ^rsvg-convert --format pdf --output ($work | path join logo.pdf) ($ASSETS | path join logo-dark.svg)
     with-env { TEXINPUTS: $"($work)//:($CV | path dirname)//:" } {
-        do { cd $work; ^latexmk -lualatex -shell-escape -interaction=nonstopmode -halt-on-error $"-outdir=($work)" $CV } | complete
+        do { cd $work; ^latexmk -pdf -interaction=nonstopmode -halt-on-error $"-outdir=($work)" $CV } | complete
     } | run-check "latexmk for the cv" --log ($work | path join main.log)
     cp ($work | path join main.pdf) ($DIST | path join $name)
 }
