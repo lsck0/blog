@@ -27,9 +27,9 @@
 \usepackage{fontawesome5}
 \usepackage{academicons}
 \usepackage{tikz}
-% a small bismuth crystal at the end of each section's rule, drawn by bisemutium (github.com/lsck0/bisemutium);
-% only lualatex --shell-escape draws it, and the sprigs are placed by hand since the sections are not \section
-\usepackage[motif=bismuth, ornament=none, banner=none, meadow=none, sprig=none, sprigsize=16pt, seed=4]{bisemutium}
+% a band of bismuth crystals under the header, drawn by bisemutium (github.com/lsck0/bisemutium);
+% only lualatex --shell-escape draws it, and nothing else on the page gets one
+\usepackage[motif=bismuth, ornament=none, banner=none, meadow=none, sprig=none, seed=4]{bisemutium}
 \fi
 
 % who this is, here only: the pdf's header and the site's home, links and tags are made from these
@@ -79,7 +79,7 @@
 \newenvironment{rSection}[1]{
 	\par\vspace{0.5em}
 	{\setlength{\parskip}{0pt}
-		{\large\scshape #1}\bisemutiumsprig\par\nobreak\vspace{0.15em}
+		{\large\scshape #1}\par\nobreak\vspace{0.15em}
 		{\color{muted}\hrule height 0.4pt}\par\nobreak\vspace{0.5em}}
 	\begin{list}{}{\leftmargin=0.5em \topsep=0pt}
 	\item[] \setlength{\parskip}{0pt}
@@ -129,6 +129,7 @@
     \aiOrcid\ \href{https://orcid.org/\cvorcid}{\cvorcid}\quad{\color{muted}|}\quad
     \faEnvelope\ \href{mailto:\cvemail}{\cvemail}\\[0.2em]
     \faKey\ \texttt{\cvfingerprint}}\par}
+\bisemutiumheader[36pt]
 % the logo as a stamp in the corner; the build converts the site's svg to logo.pdf
 \begin{tikzpicture}[remember picture, overlay]
     \node[rotate=-12] at ([xshift=-2.1cm, yshift=-2.1cm]current page.north east) {\includegraphics[width=2.4cm]{logo}};
