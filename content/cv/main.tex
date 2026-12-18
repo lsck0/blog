@@ -126,9 +126,11 @@
     \aiOrcid\ \href{https://orcid.org/\cvorcid}{\cvorcid}\quad{\color{muted}|}\quad
     \faEnvelope\ \href{mailto:\cvemail}{\cvemail}\\[0.2em]
     \faKey\ \texttt{\cvfingerprint}}\par}
-% the logo as a stamp in the corner; the build converts the site's svg to logo.pdf
+% the logo as a stamp in the corner, mirrored by a simplicial complex in the other; the build converts the site's svg
+% to logo.pdf, and complex.pdf is bisemutium's complex motif (seed 3), cut out of a render without its scroll
 \begin{tikzpicture}[remember picture, overlay]
     \node[rotate=-12] at ([xshift=-2.1cm, yshift=-2.1cm]current page.north east) {\includegraphics[width=2.4cm]{logo}};
+    \node at ([xshift=2.1cm, yshift=-2.1cm]current page.north west) {\includegraphics[width=2.3cm]{complex}};
 \end{tikzpicture}
 \fi
 
