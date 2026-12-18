@@ -22,7 +22,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - run: apt-get update && apt-get install -y --no-install-recommends curl poppler-utils librsvg2-bin
+      # the cv's bismuth crystals: bisemutium is no ctan package, so it is built here and put into the local texmf tree
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: lsck0/bisemutium
+          ref: 54f7f3df1373624c0ec312cfc20abdfb2d004542
+          path: .bisemutium
+      - run: apt-get update && apt-get install -y --no-install-recommends curl poppler-utils librsvg2-bin gcc libc6-dev rustup
+      - working-directory: .bisemutium
+        env:
+          RUSTUP_TOOLCHAIN: stable
+          CARGO_TARGET_DIR: target
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo build --locked --release
+          dir="$(kpsewhich -var-value TEXMFLOCAL)/tex/lualatex/bisemutium"
+          install -Dm644 tex/bisemutium.sty tex/bisemutium.lua -t "$dir"
+          install -Dm755 target/release/libbisemutium.so -t "$dir"
+          mktexlsr
       - run: |
           curl -fsSLo /tmp/pandoc.deb https://github.com/jgm/pandoc/releases/download/3.11/pandoc-3.11-1-amd64.deb
           echo "89d4c9d97818c62a97157f0072844e4602c6cee795bf84abd1aee7273abcda99  /tmp/pandoc.deb" | sha256sum -c
